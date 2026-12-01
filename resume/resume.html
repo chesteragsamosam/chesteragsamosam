@@ -4,223 +4,174 @@
 <meta charset="utf-8">
 <title>Chester Agsamosam Resume</title>
 <meta name="author" content="Chester Agsamosam">
+<meta name="description" content="Software Engineer and AI Agentic Engineer resume">
 <style>
-  /* One-page A4 resume. Build the PDF with: pnpm run resume */
+  /* One-page A4 resume. Build the PDF with: pnpm run resume
+     ATS notes: single column in reading order, standard section headings,
+     plain-text skills, no tables, and only light letter-spacing so parsers
+     extract whole words. */
+  /* Bundled TrueType-outline Inter (OFL, resume/fonts) so the PDF embeds
+     real text fonts instead of Type 3 glyphs, which some ATS parsers garble. */
+  @font-face { font-family: "Inter Resume"; font-weight: 400; font-style: normal; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 500; font-style: normal; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 600; font-style: normal; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 700; font-style: normal; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 800; font-style: normal; src: url("fonts/inter-latin-800-normal.woff2") format("woff2"); }
   @page { size: A4; margin: 0; }
   :root {
     --navy: #0a1220;
-    --navy-2: #121d31;
     --ink: #111827;
     --body: #374151;
     --mute: #6b7280;
     --acid: #4db8ff;
     --acid-ink: #0b6aa8;
-    --side-ink: #e8eef8;
-    --side-mute: #8b9bb3;
+    --head-ink: #e8eef8;
+    --head-mute: #a7b6cc;
     --rule: #e5e7eb;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 210mm; height: 297mm; }
+  html, body { width: 210mm; }
   body {
-    font-family: "Inter", "Liberation Sans", Arial, sans-serif;
+    font-family: "Inter Resume", "Liberation Sans", Arial, sans-serif;
     font-size: 8.9pt;
-    line-height: 1.42;
+    line-height: 1.36;
     color: var(--body);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     background: #fff;
   }
-  .page { display: grid; grid-template-columns: 66mm 1fr; width: 210mm; height: 297mm; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
 
-  /* Sidebar */
-  aside {
+  header {
     background: var(--navy);
-    color: var(--side-ink);
-    padding: 13mm 7mm 10mm 8.5mm;
-    display: flex; flex-direction: column; gap: 3.6mm;
+    color: var(--head-ink);
+    padding: 8.5mm 14mm 5.5mm;
+    border-bottom: 1.4mm solid var(--acid);
   }
-  aside h2 {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 7.2pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--acid);
-    margin-bottom: 2.4mm;
-    display: flex; align-items: center; gap: 2mm;
-  }
-  aside h2::after { content: ""; flex: 1; height: 1px; background: rgb(180 210 255 / 18%); }
-  .contact li { list-style: none; display: grid; grid-template-columns: 4.5mm 1fr; align-items: start; margin-bottom: 1.6mm; font-size: 8.2pt; word-break: break-word; }
-  .contact svg { width: 3mm; height: 3mm; margin-top: .45mm; stroke: var(--acid); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .contact a { color: var(--side-ink); text-decoration: none; }
-  .skill-group { margin-bottom: 2.6mm; }
-  .skill-group h3 { font-size: 7.6pt; font-weight: 600; color: var(--side-ink); margin-bottom: 1.2mm; }
-  .chips { display: flex; flex-wrap: wrap; gap: 1.1mm; }
-  .chips span {
-    font-size: 7.3pt; line-height: 1.2; color: var(--side-ink);
-    background: var(--navy-2); border: 1px solid rgb(180 210 255 / 16%);
-    border-radius: 1.2mm; padding: .7mm 1.6mm;
-  }
-  .edu li, .lang li { list-style: none; margin-bottom: 2.2mm; }
-  .edu strong { display: block; color: var(--side-ink); font-weight: 600; font-size: 8.2pt; }
-  .edu span, .lang span { display: block; color: var(--side-mute); font-size: 7.6pt; }
-  .lang li { display: flex; justify-content: space-between; gap: 2mm; font-size: 8.2pt; margin-bottom: 1.2mm; }
-  .lang span { display: inline; }
-
-  /* Main */
-  main { padding: 13mm 12mm 10mm 10mm; display: flex; flex-direction: column; }
-  header { margin-bottom: 5mm; }
   h1 {
-    font-family: "Inter Display", "Inter", sans-serif;
-    font-size: 27pt; line-height: 1.02; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
+    font-family: "Inter Resume", sans-serif;
+    font-size: 25pt; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; color: #fff;
   }
-  .title {
-    margin-top: 2mm;
-    font-family: "JetBrains Mono", monospace; font-size: 9.2pt; font-weight: 600; letter-spacing: .06em;
-    color: var(--acid-ink); text-transform: uppercase;
+  .title { margin-top: 1.4mm; font-size: 11pt; font-weight: 600; color: var(--acid); }
+  .title .sep { color: var(--head-mute); font-weight: 400; margin: 0 1.2mm; }
+  .contact { margin-top: 3.2mm; display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; font-size: 8.3pt; color: var(--head-ink); }
+  .contact span { display: inline-flex; align-items: center; gap: 1.4mm; }
+  .contact svg { width: 3mm; height: 3mm; flex: none; stroke: var(--acid); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  main { padding: 5mm 14mm 0; }
+  section { margin-bottom: 3.3mm; }
+  h2 {
+    font-size: 9.6pt; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+    color: var(--acid-ink);
+    display: flex; align-items: center; gap: 2.5mm;
+    margin-bottom: 1.5mm;
   }
-  .title i { font-style: normal; color: var(--mute); font-weight: 400; text-transform: none; letter-spacing: 0; }
-  .bar { margin-top: 3.5mm; width: 18mm; height: 1.2mm; border-radius: 1mm; background: var(--acid); }
-  section { margin-bottom: 5.2mm; }
-  main h2 {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--ink);
-    padding-bottom: 1.3mm; margin-bottom: 2.4mm; border-bottom: 1px solid var(--rule);
-  }
-  .summary { font-size: 9.1pt; color: var(--body); }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
   .summary b { color: var(--ink); font-weight: 600; }
-  .job { margin-bottom: 4.2mm; }
-  .job:last-child { margin-bottom: 0; }
-  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  .job-head h3 { font-size: 10pt; font-weight: 700; color: var(--ink); }
-  .dates { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; color: var(--mute); white-space: nowrap; }
-  .role { font-size: 8.6pt; font-weight: 600; color: var(--acid-ink); margin: .4mm 0 1.4mm; }
-  ul.points { padding-left: 3.6mm; }
-  ul.points li { margin-bottom: .9mm; }
+
+  .skills p { margin-bottom: .5mm; }
+  .skills b, .services b { color: var(--ink); font-weight: 600; }
+
+  ul.points { padding-left: 4mm; }
+  ul.points li { margin-bottom: .45mm; }
   ul.points li::marker { color: var(--acid); }
-  .refs-main { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-  .refs-main strong { display: block; font-size: 9pt; color: var(--ink); font-weight: 700; }
-  .refs-main span { display: block; font-size: 8pt; color: var(--mute); }
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
-  .services div { border-top: 1mm solid var(--acid); background: #f3f9ff; border-radius: 0 0 1.5mm 1.5mm; padding: 2.2mm 2.6mm 2.6mm; }
-  .services h3 { font-size: 8.8pt; font-weight: 700; color: var(--ink); margin-bottom: .8mm; }
-  .services p { font-size: 8pt; line-height: 1.38; }
+
+  .job { margin-bottom: 2.4mm; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job-head h3 { font-size: 9.9pt; font-weight: 700; color: var(--ink); }
+  .dates { font-size: 8.4pt; font-weight: 500; color: var(--mute); white-space: nowrap; }
+  .company { font-size: 8.9pt; font-weight: 600; color: var(--acid-ink); margin: 0 0 .7mm; }
+
+  .edu p { display: flex; justify-content: space-between; gap: 4mm; margin-bottom: .6mm; }
+  .edu b, .refs b { color: var(--ink); font-weight: 600; }
+  .refs p { margin-bottom: .6mm; }
 </style>
 </head>
 <body>
-<div class="page">
-  <aside>
-    <section>
-      <h2>Contact</h2>
-      <ul class="contact">
-        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:chesteragsamosam@gmail.com">chesteragsamosam@gmail.com</a></li>
-        <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+639626908392">+63 962 690 8392</a></li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lipa City, Batangas, Philippines</span></li>
-        <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/chesteragsamosam">linkedin.com/in/<wbr>chesteragsamosam</a></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://chesteragsamosam.github.io/chesteragsamosam/">chesteragsamosam.github.io/<wbr>chesteragsamosam</a></li>
+<header>
+  <h1>Chester Agsamosam</h1>
+  <p class="title">Software Engineer<span class="sep">|</span>AI Agentic Engineer</p>
+  <p class="contact">
+    <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lipa City, Batangas, Philippines</span>
+    <span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+639626908392">+63 962 690 8392</a></span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:chesteragsamosam@gmail.com">chesteragsamosam@gmail.com</a></span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/chesteragsamosam">linkedin.com/in/chesteragsamosam</a></span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://chesteragsamosam.github.io/chesteragsamosam/">chesteragsamosam.github.io/chesteragsamosam</a></span>
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Software engineer and AI agentic engineer with <b>9 years of experience</b> building and maintaining production web applications, including <b>five years on a widely used Philippine digital wallet</b>. Strong across the stack, from TypeScript, Vue.js, Nuxt, and Svelte front ends to Laravel back ends and REST APIs, with a focus on performance, maintainability, and clean, reusable code. I also design and build <b>AI agents, AI-powered web apps, and automations</b> that connect to real data and tools, held to the same engineering standards as the rest of my work.</p>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <p><b>Frontend:</b> TypeScript, JavaScript, Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3, Tailwind CSS, Bootstrap</p>
+    <p><b>Backend:</b> Laravel, PHP, MySQL, REST APIs, Real-time Data Streaming, Cloudflare Workers</p>
+    <p><b>AI &amp; Automation:</b> AI Agents, LLM Integration, Tool Calling, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), Prompt Engineering, Workflow Automation, OpenRouter</p>
+    <p><b>Practices &amp; Tools:</b> Performance Optimization, Refactoring, Component Design, Debugging, Technical Refinement, Mentorship, Git, GitHub, GitLab</p>
+  </section>
+
+  <section class="services">
+    <h2>Services</h2>
+    <ul class="points">
+      <li><b>Web applications:</b> responsive front ends, Laravel back ends, and REST APIs, built to perform and to last.</li>
+      <li><b>AI agents and AI-powered web apps:</b> assistants and LLM features that work with your own data and tools.</li>
+      <li><b>Automations:</b> repetitive workflows automated and connected to existing APIs, CRMs, email, and documents.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+    <div class="job">
+      <div class="job-head"><h3>Development Specialist / Frontend Developer</h3><span class="dates">Nov 2021 – Present</span></div>
+      <p class="company">Ascendion</p>
+      <ul class="points">
+        <li>Deliver features, production support, and reusable web components for a highly popular Philippine digital wallet.</li>
+        <li>Build, optimize, and refactor production interfaces in Vue.js and TypeScript for performance and maintainability.</li>
+        <li>Propose technical solutions in refinement, catch issues before release, and resolve production defects.</li>
+        <li>Provide technical guidance and mentorship to fellow developers.</li>
       </ul>
-    </section>
-
-    <section>
-      <h2>Skills</h2>
-      <div class="skill-group">
-        <h3>Core</h3>
-        <div class="chips"><span>TypeScript</span><span>JavaScript</span><span>Vue.js 2/3</span><span>Nuxt</span><span>Svelte</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Back end &amp; systems</h3>
-        <div class="chips"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST APIs</span><span>Real-time data</span><span>Cloudflare Workers</span><span>Git · GitHub · GitLab</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Interface</h3>
-        <div class="chips"><span>Web design</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Responsive UI</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Practices</h3>
-        <div class="chips"><span>Performance optimization</span><span>Refactoring</span><span>Component design</span><span>Debugging</span><span>Mentorship</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>AI &amp; automation</h3>
-        <div class="chips"><span>LLM integration</span><span>Tool calling</span><span>RAG</span><span>Prompt design</span><span>Workflow automation</span></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <ul class="edu">
-        <li><strong>BS Computer Science</strong><span>Kolehiyo ng Lungsod ng Lipa</span><span>2017–2021</span></li>
-        <li><strong>BS Computer Engineering</strong><span>AMA University</span><span>2015–2017</span></li>
-        <li><strong>BS Computer Engineering</strong><span>Lipa City Colleges</span><span>2013–2015</span></li>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Full Stack Developer / Engineer</h3><span class="dates">May 2020 – Dec 2021</span></div>
+      <p class="company">Codabyte.io</p>
+      <ul class="points">
+        <li>Built and maintained web applications across front end and back end; database administration and website design.</li>
+        <li>Implemented and supported real-time cryptocurrency data streaming.</li>
+        <li>Troubleshot, debugged, and resolved defects across the application stack.</li>
       </ul>
-    </section>
-
-    <section>
-      <h2>Languages</h2>
-      <ul class="lang">
-        <li>Filipino <span>Native or bilingual</span></li>
-        <li>English <span>Limited working</span></li>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Web Application Developer</h3><span class="dates">May 2017 – 2020</span></div>
+      <p class="company">Freelance</p>
+      <ul class="points">
+        <li>Built client e-commerce sites, landing pages, and web apps with JavaScript, PHP, MySQL, and Tailwind CSS.</li>
+        <li>Turned designs and wireframes into responsive interfaces and built the REST APIs and databases behind them.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-  </aside>
+  <section class="edu">
+    <h2>Education</h2>
+    <p><span><b>Bachelor of Science in Computer Science</b>, Kolehiyo ng Lungsod ng Lipa</span><span class="dates">2017 – 2021</span></p>
+    <p><span><b>Bachelor of Science in Computer Engineering</b>, AMA University</span><span class="dates">2015 – 2017</span></p>
+    <p><span><b>Bachelor of Science in Computer Engineering</b>, Lipa City Colleges</span><span class="dates">2013 – 2015</span></p>
+  </section>
 
-  <main>
-    <header>
-      <h1>Chester<br>Agsamosam</h1>
-      <p class="title">Software Engineer <i>· 9 years building production web apps</i></p>
-      <div class="bar"></div>
-    </header>
+  <section>
+    <h2>Languages</h2>
+    <p>Filipino (Native or Bilingual) · English (Limited Working)</p>
+  </section>
 
-    <section>
-      <h2>Profile</h2>
-      <p class="summary">Software engineer with <b>9 years of experience</b> building and maintaining production web applications, including <b>five years on a widely used Philippine digital wallet</b>. Strong across the stack, from TypeScript, Vue.js, Nuxt, and Svelte front ends to Laravel back ends and REST APIs, with a focus on performance, maintainability, and clean, reusable code. I also build <b>AI-powered web apps and automations</b>, held to the same engineering standards as the rest of my work.</p>
-    </section>
-
-    <section>
-      <h2>What I deliver</h2>
-      <div class="services">
-        <div><h3>Web applications</h3><p>Responsive front ends, Laravel back ends, and REST APIs, built to last.</p></div>
-        <div><h3>AI-powered web apps</h3><p>LLM features, assistants, and search that work with your own data.</p></div>
-        <div><h3>Automations</h3><p>Repetitive workflows automated and connected to the tools you already use.</p></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-      <div class="job">
-        <div class="job-head"><h3>Ascendion</h3><span class="dates">Nov 2021 – Present</span></div>
-        <p class="role">Development Specialist · Frontend Developer</p>
-        <ul class="points">
-          <li>Ship features, production support, and reusable web components for a highly popular Philippine digital wallet, under enterprise quality bars.</li>
-          <li>Optimize and refactor production code for structure, performance, maintainability, and reuse.</li>
-          <li>Propose technical solutions during refinement and catch issues before they ship; investigate and resolve production defects.</li>
-          <li>Provide technical guidance and mentorship to fellow developers.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-head"><h3>Codabyte.io</h3><span class="dates">May 2020 – Dec 2021</span></div>
-        <p class="role">Full Stack Developer / Engineer</p>
-        <ul class="points">
-          <li>Built and maintained web applications across front end and back end; database administration and website design.</li>
-          <li>Implemented and supported real-time cryptocurrency data streaming.</li>
-          <li>Troubleshot, debugged, and resolved defects across the stack.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-head"><h3>Freelance</h3><span class="dates">May 2017 – 2020</span></div>
-        <p class="role">Web Application Developer</p>
-        <ul class="points">
-          <li>Built and maintained client e-commerce sites, landing pages, and web apps with JavaScript, PHP, MySQL, Bootstrap, and Tailwind.</li>
-          <li>Turned designs and wireframes into responsive interfaces and built the REST APIs and databases behind them.</li>
-        </ul>
-      </div>
-    </section>
-    <section>
-      <h2>References</h2>
-      <div class="refs-main">
-        <div><strong>Louie Decatoria</strong><span>Domain Lead · Mynt / G-Xchange</span><span>0956 566 2716</span><span>louie.decatoria@gcash.com</span></div>
-        <div><strong>Clyde Escobidal</strong><span>Software Engineer · Kick</span><span>0961 991 4204</span><span>cleidoscope@gmail.com</span></div>
-      </div>
-    </section>
-  </main>
-</div>
+  <section class="refs">
+    <h2>References</h2>
+    <p><b>Louie Decatoria</b>, Domain Lead, Mynt / G-Xchange · 0956 566 2716 · louie.decatoria@gcash.com</p>
+    <p><b>Clyde Escobidal</b>, Software Engineer, Kick · 0961 991 4204 · cleidoscope@gmail.com</p>
+  </section>
+</main>
 </body>
 </html>

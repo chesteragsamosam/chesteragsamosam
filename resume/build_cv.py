@@ -62,27 +62,6 @@ def bullet(text):
     return p
 
 
-def bullet_grid(items, cols=2):
-    """Bulleted items in a borderless multi-column table."""
-    rows = (len(items) + cols - 1) // cols
-    table = d.add_table(rows=rows, cols=cols)
-    for i, item in enumerate(items):
-        cell = table.cell(i % rows, i // rows)
-        cp = cell.paragraphs[0]
-        cp._p.insert(0, copy.deepcopy(bullet_ppr))
-        cp.paragraph_format.left_indent = Pt(14)
-        cp.paragraph_format.first_line_indent = Pt(-10)
-        cp.paragraph_format.space_before = Pt(0)
-        cp.paragraph_format.space_after = Pt(2)
-        cp.paragraph_format.line_spacing = 1.1
-        cp.paragraph_format.keep_with_next = True
-        cp.add_run(item)
-    for row in table.rows:
-        tr_pr = row._tr.get_or_add_trPr()
-        tr_pr.append(tr_pr.makeelement(qn('w:cantSplit'), {}))
-    return table
-
-
 def heading(text, level):
     return d.add_heading(text, level=level)
 
@@ -104,8 +83,7 @@ def dated(left, right, color=None):
 
 # Header
 heading('CHESTER AGSAMOSAM', 1)
-para('Software Engineer', bold=True, color=ACCENT, size=13, after=0)
-para('Web Applications · AI-Powered Web Apps · Automations', color=MUTE, after=2)
+para('Software Engineer | AI Agentic Engineer', bold=True, color=ACCENT, size=13, after=2)
 para('Lipa City, Batangas, Philippines', after=6)
 contact = para(after=0)
 for label, value in [
@@ -120,44 +98,41 @@ for label, value in [
     contact.add_run(value)
 
 heading('PROFESSIONAL SUMMARY', 2)
-para('Software engineer with 9 years of experience building and maintaining production web '
-     'applications, including five years on a widely used digital wallet in the Philippines. '
-     'Experienced in Vue.js, Nuxt, TypeScript, JavaScript, Svelte, HTML, CSS, Tailwind CSS, and '
-     'Bootstrap, with full-stack experience in Laravel, PHP, MySQL, and REST APIs.')
+para('Software engineer and AI agentic engineer with 9 years of experience building and '
+     'maintaining production web applications, including five years on a widely used digital '
+     'wallet in the Philippines. Experienced in Vue.js, Nuxt, TypeScript, JavaScript, Svelte, '
+     'HTML, CSS, Tailwind CSS, and Bootstrap, with full-stack experience in Laravel, PHP, MySQL, '
+     'and REST APIs.')
 para('Experienced in delivering production features, performance optimization, component '
      'development, refactoring, troubleshooting, and technical problem-solving within enterprise '
      'environments, and in mentoring fellow developers. Comfortable owning work across the '
      'frontend and backend when a project calls for it.')
-para('Alongside web development, I build AI-powered web apps and automations: LLM features, '
-     'assistants, and search that work with a business\'s own data, and automated workflows '
-     'connected to the tools a team already uses. I build them to the same engineering '
-     'standards as the rest of my work.')
+para('I also design and build AI agents, AI-powered web apps, and automations: assistants and '
+     'LLM features that work with a business\'s own data and tools, and automated workflows '
+     'connected to the systems a team already uses, held to the same engineering standards as '
+     'the rest of my work.')
 
-heading('CORE STRENGTHS', 2)
-strengths = [
-    'Frontend Development & Architecture',
-    'Vue.js 2/3, Nuxt, Svelte & TypeScript',
-    'UI Development & Responsive Design',
-    'Component Design & Reusability',
-    'Performance Optimization',
-    'Code Refactoring & Maintainability',
-    'Laravel & Full-Stack Development',
-    'REST APIs & System Integrations',
-    'Database & Backend Development',
-    'Debugging & Production Support',
-    'Technical Refinement',
-    'Developer Mentorship',
-    'AI-Powered Web Apps',
-    'Workflow Automation',
-]
-bullet_grid(strengths)
+heading('SKILLS', 2)
+for group, items in [
+    ('Frontend', 'TypeScript, JavaScript, Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3, Tailwind CSS, '
+     'Bootstrap, Responsive Web Design'),
+    ('Backend', 'Laravel, PHP, MySQL, REST APIs, Real-time Data Streaming, Cloudflare Workers'),
+    ('AI & Automation', 'AI Agents, LLM Integration, Tool Calling, Retrieval-Augmented Generation '
+     '(RAG), Model Context Protocol (MCP), Prompt Engineering, Workflow Automation, OpenRouter'),
+    ('Practices', 'Performance Optimization, Refactoring, Component Design, Debugging, '
+     'Production Support, Technical Refinement, Mentorship'),
+    ('Tools', 'Git, GitHub, GitLab, GitHub Actions'),
+]:
+    p = para(after=3)
+    p.add_run(f'{group}: ').bold = True
+    p.add_run(items)
 
 heading('SERVICES', 2)
 for lead, detail in [
     ('Web applications', 'responsive frontends, Laravel backends, and REST APIs, built for '
      'performance and long-term maintainability.'),
-    ('AI-powered web apps', 'LLM features, assistants, and search that work with a business\'s '
-     'own data, built into new or existing products.'),
+    ('AI agents and AI-powered web apps', 'assistants, LLM features, and search that work with a '
+     'business\'s own data and tools, built into new or existing products.'),
     ('Automations', 'repetitive workflows automated and connected to existing APIs, CRMs, email, '
      'and documents.'),
 ]:
@@ -165,7 +140,7 @@ for lead, detail in [
     p.add_run(f'{lead}: ').bold = True
     p.add_run(detail)
 
-heading('PROFESSIONAL EXPERIENCE', 2)
+heading('WORK EXPERIENCE', 2)
 
 heading('ASCENDION', 3)
 dated('Development Specialist · Frontend Developer', 'November 2021 – Present', ACCENT)
@@ -209,20 +184,6 @@ for item in [
 ]:
     bullet(item)
 
-heading('TECHNICAL SKILLS', 2)
-for group, items in [
-    ('Frontend', 'TypeScript · JavaScript · Vue.js 2/3 · Nuxt · Svelte · HTML5 · CSS3'),
-    ('UI & Styling', 'Tailwind CSS · Bootstrap · Responsive Web Design · Web UI Development'),
-    ('Backend & Full Stack', 'Laravel · PHP · MySQL · REST APIs · Real-time Data · Cloudflare Workers'),
-    ('Engineering Practices', 'Performance Optimization · Refactoring · Component Development · '
-     'Debugging · Technical Refinement · Mentorship'),
-    ('AI & Automation', 'LLM Integration · Tool Calling · RAG · Prompt Design · Workflow Automation'),
-    ('Tooling', 'Git · GitHub · GitLab · GitHub Actions'),
-]:
-    p = para(after=4)
-    p.add_run(f'{group}: ').bold = True
-    p.add_run(items)
-
 heading('EDUCATION', 2)
 for school, degree, years in [
     ('Kolehiyo ng Lungsod ng Lipa', 'Bachelor of Science in Computer Science', '2017 – 2021'),
@@ -253,11 +214,11 @@ for name, role, phone, email in [
     p.add_run(f'Phone: {phone}  ·  Email: {email}')
 
 heading('PROFESSIONAL PROFILE', 2)
-para('Full-stack range, with AI-powered apps and automations on top.', bold=True)
+para('A software engineer first, and an AI agentic engineer as well.', bold=True)
 para('Focused on building production web applications that are maintainable, performant, '
      'responsive, and practical to evolve. Experienced in enterprise frontend development, able '
-     'to work across backend systems when needed, and able to add AI-powered features and '
-     'automations where they genuinely help a product or a team.')
+     'to work across backend systems when needed, and able to design AI agents, AI-powered '
+     'features, and automations where they genuinely help a product or a team.')
 
 d.core_properties.title = 'Chester Agsamosam CV'
 d.core_properties.author = 'Chester Agsamosam'
