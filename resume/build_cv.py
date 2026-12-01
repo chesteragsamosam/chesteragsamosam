@@ -100,9 +100,9 @@ for label, value in [
 heading('PROFESSIONAL SUMMARY', 2)
 para('Software engineer and AI agentic engineer with 9 years of experience building and '
      'maintaining production web applications, including five years on a widely used digital '
-     'wallet in the Philippines. Experienced in Vue.js, Nuxt, TypeScript, JavaScript, Svelte, '
-     'HTML, CSS, Tailwind CSS, and Bootstrap, with full-stack experience in Laravel, PHP, MySQL, '
-     'and REST APIs.')
+     'wallet in the Philippines. Experienced in React, Vue.js, Nuxt, TypeScript, JavaScript, '
+     'Svelte, HTML, CSS, Tailwind CSS, and Bootstrap, with full-stack experience in Node.js, '
+     'Laravel, PHP, MySQL, and REST APIs.')
 para('Experienced in delivering production features, performance optimization, component '
      'development, refactoring, troubleshooting, and technical problem-solving within enterprise '
      'environments, and in mentoring fellow developers. Comfortable owning work across the '
@@ -114,9 +114,9 @@ para('I also design and build AI agents, AI-powered web apps, and automations: a
 
 heading('SKILLS', 2)
 for group, items in [
-    ('Frontend', 'TypeScript, JavaScript, Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3, Tailwind CSS, '
+    ('Frontend', 'TypeScript, JavaScript, React, Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3, Tailwind CSS, '
      'Bootstrap, Responsive Web Design'),
-    ('Backend', 'Laravel, PHP, MySQL, REST APIs, Real-time Data Streaming, Cloudflare Workers'),
+    ('Backend', 'Node.js, Laravel, PHP, MySQL, REST APIs, Real-time Data Streaming, Cloudflare Workers'),
     ('AI & Automation', 'AI Agents, LLM Integration, Tool Calling, Retrieval-Augmented Generation '
      '(RAG), Model Context Protocol (MCP), Prompt Engineering, Workflow Automation, OpenRouter'),
     ('Practices', 'Performance Optimization, Refactoring, Component Design, Debugging, '
@@ -129,7 +129,7 @@ for group, items in [
 
 heading('SERVICES', 2)
 for lead, detail in [
-    ('Web applications', 'responsive frontends, Laravel backends, and REST APIs, built for '
+    ('Web applications', 'responsive frontends, Node.js and Laravel backends, and REST APIs, built for '
      'performance and long-term maintainability.'),
     ('AI agents and AI-powered web apps', 'assistants, LLM features, and search that work with a '
      'business\'s own data and tools, built into new or existing products.'),
