@@ -58,10 +58,9 @@
     background: var(--navy-2); border: 1px solid rgb(180 210 255 / 16%);
     border-radius: 1.2mm; padding: .7mm 1.6mm;
   }
-  .chips.agentic span { border-color: rgb(77 184 255 / 55%); color: #cfeaff; }
-  .edu li, .lang li, .refs li { list-style: none; margin-bottom: 2.2mm; }
-  .edu strong, .refs strong { display: block; color: var(--side-ink); font-weight: 600; font-size: 8.2pt; }
-  .edu span, .lang span, .refs span { display: block; color: var(--side-mute); font-size: 7.6pt; }
+  .edu li, .lang li { list-style: none; margin-bottom: 2.2mm; }
+  .edu strong { display: block; color: var(--side-ink); font-weight: 600; font-size: 8.2pt; }
+  .edu span, .lang span { display: block; color: var(--side-mute); font-size: 7.6pt; }
   .lang li { display: flex; justify-content: space-between; gap: 2mm; font-size: 8.2pt; margin-bottom: 1.2mm; }
   .lang span { display: inline; }
 
@@ -97,10 +96,13 @@
   ul.points { padding-left: 3.6mm; }
   ul.points li { margin-bottom: .9mm; }
   ul.points li::marker { color: var(--acid); }
-  .project { border-left: 1.2mm solid var(--acid); background: #f3f9ff; border-radius: 0 1.5mm 1.5mm 0; padding: 2.6mm 3.4mm; }
-  .project .job-head h3 { font-size: 9.6pt; }
-  .project ul.points { margin-top: 1.2mm; }
-  .stack { margin-top: 1.4mm; font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--mute); }
+  .refs-main { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .refs-main strong { display: block; font-size: 9pt; color: var(--ink); font-weight: 700; }
+  .refs-main span { display: block; font-size: 8pt; color: var(--mute); }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+  .services div { border-top: 1mm solid var(--acid); background: #f3f9ff; border-radius: 0 0 1.5mm 1.5mm; padding: 2.2mm 2.6mm 2.6mm; }
+  .services h3 { font-size: 8.8pt; font-weight: 700; color: var(--ink); margin-bottom: .8mm; }
+  .services p { font-size: 8pt; line-height: 1.38; }
 </style>
 </head>
 <body>
@@ -120,20 +122,24 @@
     <section>
       <h2>Skills</h2>
       <div class="skill-group">
-        <h3>Agentic</h3>
-        <div class="chips agentic"><span>AI agents</span><span>Tool calling</span><span>MCP</span><span>RAG</span><span>Prompt &amp; eval design</span><span>Claude Code</span><span>OpenRouter</span></div>
-      </div>
-      <div class="skill-group">
         <h3>Core</h3>
         <div class="chips"><span>TypeScript</span><span>JavaScript</span><span>Vue.js 2/3</span><span>Nuxt</span><span>Svelte</span></div>
       </div>
       <div class="skill-group">
-        <h3>Systems</h3>
-        <div class="chips"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Cloudflare Workers</span><span>REST APIs</span><span>Real-time data</span><span>Git · GitHub · GitLab</span></div>
+        <h3>Back end &amp; systems</h3>
+        <div class="chips"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST APIs</span><span>Real-time data</span><span>Cloudflare Workers</span><span>Git · GitHub · GitLab</span></div>
       </div>
       <div class="skill-group">
         <h3>Interface</h3>
-        <div class="chips"><span>Web design</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Bootstrap</span></div>
+        <div class="chips"><span>Web design</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Responsive UI</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Practices</h3>
+        <div class="chips"><span>Performance optimization</span><span>Refactoring</span><span>Component design</span><span>Debugging</span><span>Mentorship</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>AI &amp; automation</h3>
+        <div class="chips"><span>LLM integration</span><span>Tool calling</span><span>RAG</span><span>Prompt design</span><span>Workflow automation</span></div>
       </div>
     </section>
 
@@ -154,36 +160,26 @@
       </ul>
     </section>
 
-    <section>
-      <h2>References</h2>
-      <ul class="refs">
-        <li><strong>Louie Decatoria</strong><span>Domain Lead · Mynt / G-Xchange</span><span>0956 566 2716</span><span>louie.decatoria@gcash.com</span></li>
-        <li><strong>Clyde Escobidal</strong><span>Software Engineer · Kick</span><span>0961 991 4204</span><span>cleidoscope@gmail.com</span></li>
-      </ul>
-    </section>
   </aside>
 
   <main>
     <header>
       <h1>Chester<br>Agsamosam</h1>
-      <p class="title">AI Agentic Engineer <i>· 9 years in production since 2017</i></p>
+      <p class="title">Software Engineer <i>· 9 years building production web apps</i></p>
       <div class="bar"></div>
     </header>
 
     <section>
       <h2>Profile</h2>
-      <p class="summary">I design and ship <b>AI agents that do real work</b>: they read data, call APIs, run multi-step workflows inside guardrails, and hand off to a person when they should. I build with tool calling, MCP, RAG, and prompt and evaluation design, and deploy agents to the edge on Cloudflare Workers. That sits on <b>nine years of production engineering</b>, including five on a widely used Philippine digital wallet, so the agents I build ship with a usable interface, sane error handling, and logs you can read.</p>
+      <p class="summary">Software engineer with <b>9 years of experience</b> building and maintaining production web applications, including <b>five years on a widely used Philippine digital wallet</b>. Strong across the stack, from TypeScript, Vue.js, Nuxt, and Svelte front ends to Laravel back ends and REST APIs, with a focus on performance, maintainability, and clean, reusable code. I also build <b>AI-powered web apps and automations</b>, held to the same engineering standards as the rest of my work.</p>
     </section>
 
     <section>
-      <h2>Selected project</h2>
-      <div class="project">
-        <div class="job-head"><h3>AI Digital Twin</h3><span class="dates">2026 · live on portfolio</span></div>
-        <ul class="points">
-          <li>Streaming chat agent on a Cloudflare Worker, grounded in a structured profile so it answers from facts instead of guessing.</li>
-          <li>OpenRouter model fallback chain with provider error reporting, plus per-IP rate limiting and an origin allowlist.</li>
-        </ul>
-        <p class="stack">Nuxt · TypeScript · Tailwind CSS · Cloudflare Workers · OpenRouter · GitHub Pages</p>
+      <h2>What I deliver</h2>
+      <div class="services">
+        <div><h3>Web applications</h3><p>Responsive front ends, Laravel back ends, and REST APIs, built to last.</p></div>
+        <div><h3>AI-powered web apps</h3><p>LLM features, assistants, and search that work with your own data.</p></div>
+        <div><h3>Automations</h3><p>Repetitive workflows automated and connected to the tools you already use.</p></div>
       </div>
     </section>
 
@@ -195,7 +191,6 @@
         <ul class="points">
           <li>Ship features, production support, and reusable web components for a highly popular Philippine digital wallet, under enterprise quality bars.</li>
           <li>Optimize and refactor production code for structure, performance, maintainability, and reuse.</li>
-          <li>Run an agent-driven workflow: plan the work, break it into checked steps, have AI agents draft and review code, then verify each change against the real product.</li>
           <li>Propose technical solutions during refinement and catch issues before they ship; investigate and resolve production defects.</li>
           <li>Provide technical guidance and mentorship to fellow developers.</li>
         </ul>
@@ -216,6 +211,13 @@
           <li>Built and maintained client e-commerce sites, landing pages, and web apps with JavaScript, PHP, MySQL, Bootstrap, and Tailwind.</li>
           <li>Turned designs and wireframes into responsive interfaces and built the REST APIs and databases behind them.</li>
         </ul>
+      </div>
+    </section>
+    <section>
+      <h2>References</h2>
+      <div class="refs-main">
+        <div><strong>Louie Decatoria</strong><span>Domain Lead · Mynt / G-Xchange</span><span>0956 566 2716</span><span>louie.decatoria@gcash.com</span></div>
+        <div><strong>Clyde Escobidal</strong><span>Software Engineer · Kick</span><span>0961 991 4204</span><span>cleidoscope@gmail.com</span></div>
       </div>
     </section>
   </main>

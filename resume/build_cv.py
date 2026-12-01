@@ -104,7 +104,8 @@ def dated(left, right, color=None):
 
 # Header
 heading('CHESTER AGSAMOSAM', 1)
-para('AI Agentic Engineer', bold=True, color=ACCENT, size=13, after=2)
+para('Software Engineer', bold=True, color=ACCENT, size=13, after=0)
+para('Web Applications · AI-Powered Web Apps · Automations', color=MUTE, after=2)
 para('Lipa City, Batangas, Philippines', after=6)
 contact = para(after=0)
 for label, value in [
@@ -119,52 +120,50 @@ for label, value in [
     contact.add_run(value)
 
 heading('PROFESSIONAL SUMMARY', 2)
-para('AI agentic engineer with 9 years of experience building and maintaining production web '
+para('Software engineer with 9 years of experience building and maintaining production web '
      'applications, including five years on a widely used digital wallet in the Philippines. '
-     'I design and ship AI agents that do real work: they read data, call APIs, run multi-step '
-     'workflows inside guardrails, and hand off to a person when they should.')
-para('I build with tool calling, the Model Context Protocol (MCP), retrieval-augmented generation '
-     '(RAG), and prompt and evaluation design, and I deploy agents to the edge on Cloudflare '
-     'Workers. Most of my engineering now runs through AI agents: I plan the work, break it into '
-     'checked steps, have agents draft and review the code, and verify every change against the '
-     'real product before it ships.')
-para('Because I have shipped across the stack, from TypeScript, Vue.js, Nuxt, and Svelte '
-     'interfaces to Laravel back ends and APIs, the agents I build come with a usable interface, '
-     'sane error handling, and logs you can read, not only a demo.')
+     'Experienced in Vue.js, Nuxt, TypeScript, JavaScript, Svelte, HTML, CSS, Tailwind CSS, and '
+     'Bootstrap, with full-stack experience in Laravel, PHP, MySQL, and REST APIs.')
+para('Experienced in delivering production features, performance optimization, component '
+     'development, refactoring, troubleshooting, and technical problem-solving within enterprise '
+     'environments, and in mentoring fellow developers. Comfortable owning work across the '
+     'frontend and backend when a project calls for it.')
+para('Alongside web development, I build AI-powered web apps and automations: LLM features, '
+     'assistants, and search that work with a business\'s own data, and automated workflows '
+     'connected to the tools a team already uses. I build them to the same engineering '
+     'standards as the rest of my work.')
 
 heading('CORE STRENGTHS', 2)
 strengths = [
-    'AI Agent Design & Development',
-    'Tool Calling & Multi-Step Workflows',
-    'Model Context Protocol (MCP) Servers',
-    'Retrieval-Augmented Generation (RAG)',
-    'Prompt & Evaluation Design',
-    'Guardrails & Human Approval Steps',
-    'AI-Agent-Driven Software Engineering',
-    'Edge Deployment (Cloudflare Workers)',
-    'TypeScript, Vue.js 2/3, Nuxt & Svelte',
+    'Frontend Development & Architecture',
+    'Vue.js 2/3, Nuxt, Svelte & TypeScript',
+    'UI Development & Responsive Design',
+    'Component Design & Reusability',
+    'Performance Optimization',
+    'Code Refactoring & Maintainability',
     'Laravel & Full-Stack Development',
     'REST APIs & System Integrations',
-    'Performance Optimization & Refactoring',
+    'Database & Backend Development',
     'Debugging & Production Support',
     'Technical Refinement',
     'Developer Mentorship',
+    'AI-Powered Web Apps',
+    'Workflow Automation',
 ]
 bullet_grid(strengths)
 
-heading('SELECTED PROJECT', 2)
-dated('AI Digital Twin', '2026 – Present')
-para('Live on chesteragsamosam.github.io/chesteragsamosam', italic=True, color=MUTE, after=4).paragraph_format.keep_with_next = True
-for item in [
-    'Designed and shipped a streaming chat agent that answers questions about my background, '
-    'grounded in a structured profile so it answers from facts instead of guessing.',
-    'Deployed on a Cloudflare Worker with an OpenRouter model fallback chain: each model is tried '
-    'in turn, and provider errors are surfaced with useful detail.',
-    'Hardened for public traffic with per-IP rate limiting and an origin allowlist.',
-    'Built the surrounding portfolio with Nuxt, TypeScript, and Tailwind CSS, deployed to GitHub '
-    'Pages through GitHub Actions.',
+heading('SERVICES', 2)
+for lead, detail in [
+    ('Web applications', 'responsive frontends, Laravel backends, and REST APIs, built for '
+     'performance and long-term maintainability.'),
+    ('AI-powered web apps', 'LLM features, assistants, and search that work with a business\'s '
+     'own data, built into new or existing products.'),
+    ('Automations', 'repetitive workflows automated and connected to existing APIs, CRMs, email, '
+     'and documents.'),
 ]:
-    bullet(item)
+    p = bullet('')
+    p.add_run(f'{lead}: ').bold = True
+    p.add_run(detail)
 
 heading('PROFESSIONAL EXPERIENCE', 2)
 
@@ -179,9 +178,6 @@ for item in [
     'reusability, and long-term scalability.',
     'Optimize and refactor production code to improve structure, performance, consistency, and '
     'maintainability.',
-    'Work through an AI-agent-driven workflow: plan the work, break it into checked steps, have '
-    'agents draft and review code, and verify every change against the real product before it '
-    'ships.',
     'Propose technical solutions during refinement and identify potential issues before '
     'development and release.',
     'Investigate and resolve defects and production issues.',
@@ -215,10 +211,12 @@ for item in [
 
 heading('TECHNICAL SKILLS', 2)
 for group, items in [
-    ('Agentic AI', 'AI Agents · Tool Calling · MCP · RAG · Prompt & Eval Design · Claude Code · OpenRouter'),
-    ('Core', 'TypeScript · JavaScript · Vue.js 2/3 · Nuxt · Svelte'),
-    ('Systems', 'Laravel · PHP · MySQL · Cloudflare Workers · REST APIs · Real-time Data · Full-Stack Delivery'),
-    ('Interface', 'Web Design · HTML5 · CSS3 · Tailwind CSS · Bootstrap · Responsive Design'),
+    ('Frontend', 'TypeScript · JavaScript · Vue.js 2/3 · Nuxt · Svelte · HTML5 · CSS3'),
+    ('UI & Styling', 'Tailwind CSS · Bootstrap · Responsive Web Design · Web UI Development'),
+    ('Backend & Full Stack', 'Laravel · PHP · MySQL · REST APIs · Real-time Data · Cloudflare Workers'),
+    ('Engineering Practices', 'Performance Optimization · Refactoring · Component Development · '
+     'Debugging · Technical Refinement · Mentorship'),
+    ('AI & Automation', 'LLM Integration · Tool Calling · RAG · Prompt Design · Workflow Automation'),
     ('Tooling', 'Git · GitHub · GitLab · GitHub Actions'),
 ]:
     p = para(after=4)
@@ -255,10 +253,11 @@ for name, role, phone, email in [
     p.add_run(f'Phone: {phone}  ·  Email: {email}')
 
 heading('PROFESSIONAL PROFILE', 2)
-para('AI agents, built on production engineering.', bold=True)
-para('Focused on building AI agents and AI features that run reliably in production: grounded in '
-     'real data, connected to the tools a team already uses, and backed by the interface, error '
-     'handling, and monitoring that nine years of shipping production web applications demands.')
+para('Full-stack range, with AI-powered apps and automations on top.', bold=True)
+para('Focused on building production web applications that are maintainable, performant, '
+     'responsive, and practical to evolve. Experienced in enterprise frontend development, able '
+     'to work across backend systems when needed, and able to add AI-powered features and '
+     'automations where they genuinely help a product or a team.')
 
 d.core_properties.title = 'Chester Agsamosam CV'
 d.core_properties.author = 'Chester Agsamosam'
