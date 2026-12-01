@@ -8,6 +8,8 @@
     "generate": "nuxt generate",
     "deploy:worker": "npx wrangler deploy --config workers/digital-twin/wrangler.toml",
     "preview": "nuxt preview",
+    "resume": "node resume/build.mjs",
+    "cv": "python3 resume/build_cv.py",
     "postinstall": "nuxt prepare"
   },
   "packageManager": "pnpm@11.13.1",
