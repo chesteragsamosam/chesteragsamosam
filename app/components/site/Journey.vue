@@ -27,7 +27,7 @@ const line = computed(() => {
     <div class="section-wrap">
       <SiteReveal>
         <div class="flex items-end justify-between gap-6">
-          <p class="kicker">03 — Career journey</p>
+          <p class="kicker">04 — Career journey</p>
           <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-dim">2020 — Present</span>
         </div>
         <div class="rule mt-6" />

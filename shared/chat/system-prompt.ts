@@ -42,6 +42,20 @@ function educationBlock() {
     .join('\n')
 }
 
+function projectsBlock() {
+  const projects = profile.projects
+    .map(p => {
+      const links = p.links.map(l => l.href).join(', ') || 'private, runs on my own machine'
+      const features = 'features' in p && p.features ? `\n  Features: ${p.features.join('; ')}` : ''
+      return `- ${p.name} (${p.kind}, ${p.status}): ${p.tagline} ${p.description} Links: ${links}${features}`
+    })
+    .join('\n')
+  const past = profile.pastProjects
+    .map(p => `- ${p.name}${p.domain ? ` (${p.domain})` : ''}: ${p.summary} Now offline.`)
+    .join('\n')
+  return `${projects}\n\nPast sites (no longer online):\n${past}\n\n${profile.bots}`
+}
+
 function languagesBlock() {
   return profile.languages
     .map(item => `${item.name} (${item.level})`)
@@ -87,6 +101,9 @@ ${servicesBlock()}
 
 HOW A CLIENT PROJECT RUNS
 ${processBlock()}
+
+PROJECTS
+${projectsBlock()}
 
 SKILLS
 ${skillsBlock()}
