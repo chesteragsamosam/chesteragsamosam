@@ -76,13 +76,27 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.token.outputs.present == 'true'
 
+      # wrangler-action detects pnpm-lock.yaml and shells out to pnpm, which
+      # this job never installed. Set up pnpm/Node like the build job and run a
+      # pinned wrangler directly; the Worker only imports repo-relative files,
+      # so no `pnpm install` is needed to bundle it.
+      - uses: pnpm/action-setup@v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          version: 11.13.1
+
+      - name: Setup Node
+        if: steps.token.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Deploy chat Worker
         if: steps.token.outputs.present == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config workers/digital-twin/wrangler.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm dlx wrangler@4.162.0 deploy --config workers/digital-twin/wrangler.toml
 
   deploy:
     environment:
