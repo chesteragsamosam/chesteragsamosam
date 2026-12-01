@@ -7,7 +7,7 @@ import { profile } from '#shared/profile'
     <div class="section-wrap">
       <SiteReveal>
         <div class="flex items-end justify-between gap-6">
-          <p class="kicker">04 — Capabilities</p>
+          <p class="kicker">05 — Capabilities</p>
           <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-dim">Stack</span>
         </div>
         <div class="rule mt-6" />

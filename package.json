@@ -9,6 +9,7 @@
     "deploy:worker": "npx wrangler deploy --config workers/digital-twin/wrangler.toml",
     "preview": "nuxt preview",
     "resume": "node resume/build.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "cv": "python3 resume/build_cv.py",
     "postinstall": "nuxt prepare"
   },

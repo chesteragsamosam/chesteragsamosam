@@ -62,6 +62,7 @@ useHead({
     <SiteHero />
     <SiteAbout />
     <SiteServices />
+    <SiteProjects />
     <SiteJourney />
     <SiteSkills />
     <SiteContact />

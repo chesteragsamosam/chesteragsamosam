@@ -45,6 +45,19 @@ That agent work rests on 9 years of production software development (since 2017)
   - Engineered custom web applications, e-commerce stores, and high-conversion landing pages for multiple international and domestic clients.
   - Full-stack delivery using JavaScript, PHP, MySQL, HTML5, CSS3, Tailwind CSS, and Bootstrap.
 
+## Projects
+
+- **CAISSA** (my brand): https://caissaits.com/ — software, AI agents and automation for teams.
+- **Thankz**: https://thankz.com/ — website for Thankz Talent Solutions, a global recruitment firm.
+- **Chess Pair Manager**: https://chess-pair-manager.vercel.app/ (also https://chess-pair-manager.chesteragsamosam.workers.dev/) — offline-first chess tournament pairings, results and standings to FIDE rules.
+- **Rezumind**: https://rezumind.vercel.app/ — AI resume tailoring with an ATS match score, for Filipino job seekers.
+- **Shift Scheduler** (private): automated shift schedule showing who is on duty and who is next.
+- **Simple News**: https://github.com/chesteragsamosam/chester-simple-newsapi — Vue 3 news website powered by NewsAPI.
+- **AI Agents** (personal, runs locally): an AI software engineering team (PM, Architect, Developer, QA) on the Claude Agent SDK that turns a request into a QA-verified pull request after human approval.
+- **Palworld Query** (personal): https://github.com/chesteragsamosam/palworld-query — Pal database and breeding calculator.
+- **Past sites, now offline:** TradeArcade (tradearcade.tv, real-time stocks), CitronWorks (citronworks.com, online job marketplace), Manifesto (manifesto.com, Chrome extension screen overlay for drawing, capturing and feedback on websites), Finale Spa (the spa's own website).
+- Also builds Telegram bots and Lichess bots.
+
 ## Technical Skills & Stack
 - **Agentic AI:** AI agents, tool calling, Model Context Protocol (MCP), RAG, prompt and eval design, guardrails and logging, Claude Code, OpenRouter
 - **Languages:** TypeScript, JavaScript (ES6+), PHP, HTML5, CSS3/SCSS, SQL
