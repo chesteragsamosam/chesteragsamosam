@@ -172,7 +172,7 @@ export const profile = {
     {
       id: 'freelancing',
       company: 'Freelancing',
-      tenure: '2020 — 2021',
+      tenure: '2017 — 2020',
       span: '3 years',
       roles: [
         {

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chester Agsamosam Resume</title>
+<meta name="author" content="Chester Agsamosam">
+<meta name="description" content="Software Engineer and AI Agentic Engineer resume">
+<style>
+  /* One-page A4 resume. Build the PDF with: pnpm run resume
+     ATS notes: single column in reading order, standard section headings,
+     plain-text skills, no tables, and only light letter-spacing so parsers
+     extract whole words. */
+  /* Bundled TrueType-outline Inter (OFL, resume/fonts) so the PDF embeds
+     real text fonts instead of Type 3 glyphs, which some ATS parsers garble. */
+  @font-face { font-family: "Inter Resume"; font-weight: 400; font-style: normal; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 500; font-style: normal; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 600; font-style: normal; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 700; font-style: normal; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Resume"; font-weight: 800; font-style: normal; src: url("fonts/inter-latin-800-normal.woff2") format("woff2"); }
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0a1220;
+    --ink: #111827;
+    --body: #374151;
+    --mute: #6b7280;
+    --acid: #4db8ff;
+    --acid-ink: #0b6aa8;
+    --head-ink: #e8eef8;
+    --head-mute: #a7b6cc;
+    --rule: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; }
+  body {
+    font-family: "Inter Resume", "Liberation Sans", Arial, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.36;
+    color: var(--body);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #fff;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    background: var(--navy);
+    color: var(--head-ink);
+    padding: 8.5mm 14mm 5.5mm;
+    border-bottom: 1.4mm solid var(--acid);
+  }
+  h1 {
+    font-family: "Inter Resume", sans-serif;
+    font-size: 25pt; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; color: #fff;
+  }
+  .title { margin-top: 1.4mm; font-size: 11pt; font-weight: 600; color: var(--acid); }
+  .title .sep { color: var(--head-mute); font-weight: 400; margin: 0 1.2mm; }
+  .contact { margin-top: 3.2mm; display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; font-size: 8.3pt; color: var(--head-ink); }
+  .contact span { display: inline-flex; align-items: center; gap: 1.4mm; }
+  .contact svg { width: 3mm; height: 3mm; flex: none; stroke: var(--acid); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  main { padding: 5mm 14mm 0; }
+  section { margin-bottom: 3.3mm; }
+  h2 {
+    font-size: 9.6pt; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+    color: var(--acid-ink);
+    display: flex; align-items: center; gap: 2.5mm;
+    margin-bottom: 1.5mm;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .summary b { color: var(--ink); font-weight: 600; }
+
+  .skills p { margin-bottom: .5mm; }
+  .skills b, .services b { color: var(--ink); font-weight: 600; }
+
+  ul.points { padding-left: 4mm; }
+  ul.points li { margin-bottom: .45mm; }
+  ul.points li::marker { color: var(--acid); }
+
+  .job { margin-bottom: 2.4mm; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job-head h3 { font-size: 9.9pt; font-weight: 700; color: var(--ink); }
+  .dates { font-size: 8.4pt; font-weight: 500; color: var(--mute); white-space: nowrap; }
+  .company { font-size: 8.9pt; font-weight: 600; color: var(--acid-ink); margin: 0 0 .7mm; }
+
+  .edu p { display: flex; justify-content: space-between; gap: 4mm; margin-bottom: .6mm; }
+  .edu b, .refs b { color: var(--ink); font-weight: 600; }
+  .refs p { margin-bottom: .6mm; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chester Agsamosam</h1>
+  <p class="title">Software Engineer<span class="sep">|</span>AI Agentic Engineer</p>
+  <p class="contact">
+    <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lipa City, Batangas, Philippines</span>
+    <span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+639626908392">+63 962 690 8392</a></span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:chesteragsamosam@gmail.com">chesteragsamosam@gmail.com</a></span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/chesteragsamosam">linkedin.com/in/chesteragsamosam</a></span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://chesteragsamosam.github.io/chesteragsamosam/">chesteragsamosam.github.io/chesteragsamosam</a></span>
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Software engineer and AI agentic engineer with <b>9 years of experience</b> building and maintaining production web applications, including <b>five years on a widely used Philippine digital wallet</b>. Strong across the stack, from TypeScript, React, Vue.js, Nuxt, and Svelte front ends to Node.js and Laravel back ends and REST APIs, with a focus on performance, maintainability, and clean, reusable code. I also design and build <b>AI agents, AI-powered web apps, and automations</b> that connect to real data and tools, held to the same engineering standards as the rest of my work.</p>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <p><b>Frontend:</b> TypeScript, JavaScript, React, Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3, Tailwind CSS, Bootstrap</p>
+    <p><b>Backend:</b> Node.js, Laravel, PHP, MySQL, REST APIs, Real-time Data Streaming, Cloudflare Workers</p>
+    <p><b>AI &amp; Automation:</b> AI Agents, LLM Integration, Tool Calling, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), Prompt Engineering, Workflow Automation, OpenRouter</p>
+    <p><b>Practices &amp; Tools:</b> Performance Optimization, Refactoring, Component Design, Debugging, Technical Refinement, Mentorship, Git, GitHub, GitLab</p>
+  </section>
+
+  <section class="services">
+    <h2>Services</h2>
+    <ul class="points">
+      <li><b>Web applications:</b> responsive front ends, Node.js and Laravel back ends, and REST APIs, built to last.</li>
+      <li><b>AI agents and AI-powered web apps:</b> assistants and LLM features that work with your own data and tools.</li>
+      <li><b>Automations:</b> repetitive workflows automated and connected to existing APIs, CRMs, email, and documents.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+    <div class="job">
+      <div class="job-head"><h3>Development Specialist / Frontend Developer</h3><span class="dates">Nov 2021 – Present</span></div>
+      <p class="company">Ascendion</p>
+      <ul class="points">
+        <li>Deliver features, production support, and reusable web components for a highly popular Philippine digital wallet.</li>
+        <li>Build, optimize, and refactor production interfaces in Vue.js and TypeScript for performance and maintainability.</li>
+        <li>Propose technical solutions in refinement, catch issues before release, and resolve production defects.</li>
+        <li>Provide technical guidance and mentorship to fellow developers.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Full Stack Developer / Engineer</h3><span class="dates">May 2020 – Dec 2021</span></div>
+      <p class="company">Codabyte.io</p>
+      <ul class="points">
+        <li>Built and maintained web applications across front end and back end; database administration and website design.</li>
+        <li>Implemented and supported real-time cryptocurrency data streaming.</li>
+        <li>Troubleshot, debugged, and resolved defects across the application stack.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Web Application Developer</h3><span class="dates">May 2017 – 2020</span></div>
+      <p class="company">Freelance</p>
+      <ul class="points">
+        <li>Built client e-commerce sites, landing pages, and web apps with JavaScript, PHP, MySQL, and Tailwind CSS.</li>
+        <li>Turned designs and wireframes into responsive interfaces and built the REST APIs and databases behind them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="edu">
+    <h2>Education</h2>
+    <p><span><b>Bachelor of Science in Computer Science</b>, Kolehiyo ng Lungsod ng Lipa</span><span class="dates">2017 – 2021</span></p>
+    <p><span><b>Bachelor of Science in Computer Engineering</b>, AMA University</span><span class="dates">2015 – 2017</span></p>
+    <p><span><b>Bachelor of Science in Computer Engineering</b>, Lipa City Colleges</span><span class="dates">2013 – 2015</span></p>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <p>Filipino (Native or Bilingual) · English (Limited Working)</p>
+  </section>
+
+  <section class="refs">
+    <h2>References</h2>
+    <p><b>Louie Decatoria</b>, Domain Lead, Mynt / G-Xchange · 0956 566 2716 · louie.decatoria@gcash.com</p>
+    <p><b>Clyde Escobidal</b>, Software Engineer, Kick · 0961 991 4204 · cleidoscope@gmail.com</p>
+  </section>
+</main>
+</body>
+</html>
