@@ -155,10 +155,8 @@ export const profile = {
       description:
         'Shows who is on duty now, how long their shift has left and who takes over next, with a drag-to-move shift strip across 3 days, a week or two weeks, and a per-person view of upcoming shifts. Packaged for Android and iOS with Capacitor.',
       stack: ['Vue 3', 'Pinia', 'Vite', 'Capacitor', 'Tailwind CSS'],
-      links: [
-        { label: 'Open app', href: 'https://georgeagsamosam.github.io/georgeagsamosam/' },
-        { label: 'Code', href: 'https://github.com/chesteragsamosam/georgeagsamosam' },
-      ],
+      links: [],
+      note: 'Private · built for personal use',
       shots: true,
     },
     {
@@ -193,6 +191,7 @@ export const profile = {
       ],
       stack: ['Claude Agent SDK', 'Next.js', 'React', 'SQLite', 'TypeScript', 'MCP'],
       links: [],
+      note: 'Private · runs on my machine',
       shots: true,
     },
     {

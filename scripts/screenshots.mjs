@@ -27,7 +27,16 @@ const targets = [
     prepare: page => page.getByRole('button', { name: 'Dismiss' }).click({ timeout: 3000 }).catch(() => {}),
   },
   { slug: 'rezumind', url: 'https://rezumind.vercel.app/' },
-  { slug: 'scheduler', url: 'https://georgeagsamosam.github.io/georgeagsamosam/' },
+  {
+    // Private app: set SHOT_SCHEDULER_URL to capture it.
+    slug: 'scheduler',
+    // Hide the owner's name shown under the page title.
+    prepare: page => page.evaluate(() => {
+      for (const el of document.querySelectorAll('p')) {
+        if (/agsamosam/i.test(el.textContent || '')) el.style.visibility = 'hidden'
+      }
+    }),
+  },
   { slug: 'news', url: 'http://localhost:5173/', local: true },
   { slug: 'ai-agents', url: 'http://localhost:3000/', local: true },
   { slug: 'palworld-query', url: 'http://localhost:3000/', local: true },
@@ -58,7 +67,8 @@ async function capture(browser, target, variant) {
 }
 
 const only = process.argv.slice(2)
-const selected = only.length ? targets.filter(t => only.includes(t.slug)) : targets.filter(t => !t.local)
+const selected = (only.length ? targets.filter(t => only.includes(t.slug)) : targets.filter(t => !t.local))
+  .filter(t => urlFor(t))
 
 await mkdir(outDir, { recursive: true })
 const browser = await chromium.launch()

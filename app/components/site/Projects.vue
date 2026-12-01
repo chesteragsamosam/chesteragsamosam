@@ -117,8 +117,8 @@ const statusClass: Record<string, string> = {
             >
               {{ link.label }} ↗
             </a>
-            <span v-if="!project.links.length" class="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
-              Private · runs on my machine
+            <span v-if="'note' in project && project.note" class="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+              {{ project.note }}
             </span>
           </div>
         </SiteReveal>

@@ -45,7 +45,7 @@ function educationBlock() {
 function projectsBlock() {
   const projects = profile.projects
     .map(p => {
-      const links = p.links.map(l => l.href).join(', ') || 'private, runs on my own machine'
+      const links = p.links.map(l => l.href).join(', ') || ('note' in p ? p.note : 'no public link')
       const features = 'features' in p && p.features ? `\n  Features: ${p.features.join('; ')}` : ''
       return `- ${p.name} (${p.kind}, ${p.status}): ${p.tagline} ${p.description} Links: ${links}${features}`
     })

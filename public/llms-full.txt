@@ -51,7 +51,7 @@ That agent work rests on 9 years of production software development (since 2017)
 - **Thankz**: https://thankz.com/ — website for Thankz Talent Solutions, a global recruitment firm.
 - **Chess Pair Manager**: https://chess-pair-manager.vercel.app/ (also https://chess-pair-manager.chesteragsamosam.workers.dev/) — offline-first chess tournament pairings, results and standings to FIDE rules.
 - **Rezumind**: https://rezumind.vercel.app/ — AI resume tailoring with an ATS match score, for Filipino job seekers.
-- **Shift Scheduler**: https://georgeagsamosam.github.io/georgeagsamosam/ — automated shift schedule showing who is on duty and who is next.
+- **Shift Scheduler** (private): automated shift schedule showing who is on duty and who is next.
 - **Simple News**: https://github.com/chesteragsamosam/chester-simple-newsapi — Vue 3 news website powered by NewsAPI.
 - **AI Agents** (personal, runs locally): an AI software engineering team (PM, Architect, Developer, QA) on the Claude Agent SDK that turns a request into a QA-verified pull request after human approval.
 - **Palworld Query** (personal): https://github.com/chesteragsamosam/palworld-query — Pal database and breeding calculator.
