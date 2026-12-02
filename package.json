@@ -3,15 +3,16 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
+    "build": "node scripts/gen-seo.mjs && nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "generate": "node scripts/gen-seo.mjs && nuxt generate",
     "deploy:worker": "npx wrangler deploy --config workers/digital-twin/wrangler.toml",
     "preview": "nuxt preview",
     "resume": "node resume/build.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "cv": "python3 resume/build_cv.py",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "seo": "node scripts/gen-seo.mjs"
   },
   "packageManager": "pnpm@11.13.1",
   "dependencies": {

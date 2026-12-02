@@ -9,6 +9,7 @@ const sections = [
   { to: '/#journey', label: 'Journey' },
   { to: '/#skills', label: 'Skills' },
   { to: '/cover-letter', label: 'Cover letter' },
+  { to: '/#faq', label: 'FAQ' },
   { to: '/#contact', label: 'Contact' },
 ]
 

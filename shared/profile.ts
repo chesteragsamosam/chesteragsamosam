@@ -72,6 +72,55 @@ export const profile = {
     { step: 'Harden', detail: 'Evaluations, guardrails, error handling, and monitoring before real users touch it.' },
     { step: 'Hand off', detail: 'Clear docs and a walkthrough so your team owns it, with ongoing support if you want it.' },
   ],
+  // Answer-first Q&A. Each answer is written to stand alone when a search or
+  // answer engine quotes it in isolation, so every one names the subject.
+  // Rendered by components/site/Faq.vue and emitted as FAQPage JSON-LD.
+  faq: [
+    {
+      q: 'Who is Chester Agsamosam?',
+      a: 'Chester Agsamosam is an AI agentic engineer based in Lipa City, Batangas, Philippines, working remotely with clients worldwide. He builds custom AI agents, AI features inside existing products, and workflow automations, backed by 9 years of production web engineering since 2017, including five years on a widely used Philippine digital wallet at Ascendion.',
+    },
+    {
+      q: 'What does an AI agentic engineer do?',
+      a: 'An AI agentic engineer builds software where a language model does real work instead of only chatting: it reads your data, calls your APIs, runs multi-step workflows inside guardrails, and hands off to a person when it should. Chester Agsamosam designs those agents, the integrations behind them, the interface users touch, and the production hardening that keeps them reliable.',
+    },
+    {
+      q: 'How is an AI agent different from a chatbot?',
+      a: 'A chatbot answers questions. An AI agent takes action: it decides which tool to call, executes multi-step tasks, checks its own work against evaluations, and escalates to a human at approval points you define. Chester Agsamosam builds the second kind, with tool calling, Model Context Protocol (MCP) servers, retrieval-augmented generation (RAG), logging, and guardrails.',
+    },
+    {
+      q: 'What can Chester Agsamosam build for my business?',
+      a: 'Four things. Custom AI agents that finish a task end to end. AI inside your product, such as knowledge-grounded chat, retrieval, and streaming interfaces. Workflow automation across your APIs, CRM, email, and documents, including scheduled agents and MCP servers. And full web applications built AI-first in Vue, Nuxt, Svelte, TypeScript, and Laravel.',
+    },
+    {
+      q: 'Is Chester Agsamosam available for freelance or contract work?',
+      a: 'Yes. Chester Agsamosam takes on client work for AI agents, AI product features, and automation, alongside his role at Ascendion. He works remotely with clients worldwide. The fastest way to start is an email to chesteragsamosam@gmail.com describing the workflow you want handled.',
+    },
+    {
+      q: 'How does a project with Chester Agsamosam work?',
+      a: 'Four stages. Scope: a short call to find the one workflow where an agent pays for itself first. Prototype: a working version on your real data within days, so you judge results rather than slides. Harden: evaluations, guardrails, error handling, and monitoring before real users touch it. Hand off: clear docs and a walkthrough so your team owns it.',
+    },
+    {
+      q: 'How long does it take to get a working AI agent?',
+      a: 'Chester Agsamosam aims to put a prototype running on your real data in front of you within days of scoping, because a narrow, high-value workflow is faster to prove than a broad one. Production hardening, evaluations, and handoff follow once the prototype shows the result is worth shipping.',
+    },
+    {
+      q: 'What technologies does Chester Agsamosam use to build AI agents?',
+      a: 'Tool calling, the Model Context Protocol (MCP), retrieval-augmented generation (RAG), and prompt and evaluation design, deployed to the edge on Cloudflare Workers. Around the agent he builds with TypeScript, Vue 3, Nuxt, Svelte, Tailwind CSS, Laravel, and PHP, and uses Claude Code and OpenRouter in his own engineering workflow.',
+    },
+    {
+      q: 'Who owns the code and data when Chester Agsamosam builds an agent?',
+      a: 'You do. Chester Agsamosam hands over the code, the data, and documentation at the end of a project, with a walkthrough so your own team can run and extend the agent. Ongoing support is available if you want it, but it is not a condition of owning what was built.',
+    },
+    {
+      q: 'Does Chester Agsamosam work with clients outside the Philippines?',
+      a: 'Yes. Chester Agsamosam is based in Lipa City, Batangas, Philippines, and works remotely with clients worldwide. He has shipped for enterprise and startup teams across time zones, and communicates in English and Filipino.',
+    },
+    {
+      q: 'What is the AI digital twin on this site?',
+      a: 'The digital twin is a streaming chat agent Chester Agsamosam built as a live demonstration of his own work. It runs on a Cloudflare Worker and is grounded in his profile data, so it answers questions about his background, services, and process from facts rather than guessing. It is the same pattern he builds for client products.',
+    },
+  ],
   contact: {
     email: 'chesteragsamosam@gmail.com',
     phone: '+63 962 690 8392',

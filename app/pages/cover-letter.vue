@@ -16,7 +16,7 @@ const today = new Intl.DateTimeFormat('en-US', {
 const pageTitle = `Cover Letter | ${profile.name} — ${profile.title}`
 const pageDescription = `Read ${profile.name}'s cover letter: an AI agentic engineer who builds tool-using AI agents, RAG, and MCP integrations, backed by 9 years of production engineering.`
 
-const { getBreadcrumbSchema } = useJsonLd()
+const { getBreadcrumbSchema, dateModified, siteUrl: canonicalRoot } = useJsonLd()
 const breadcrumbs = getBreadcrumbSchema([
   { name: 'Home', url: `${siteUrl}/` },
   { name: 'Cover Letter', url: pageUrl },
@@ -47,12 +47,43 @@ useSeoMeta({
   twitterImageAlt: `Cover Letter from ${profile.name}`,
 })
 
+// The letter is a document in its own right, not just a page: typing it as an
+// Article with an explicit author gives engines something to attribute and quote.
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  headline: `A note to hiring teams — ${profile.name}`,
+  name: pageTitle,
+  description: pageDescription,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  inLanguage: 'en-US',
+  dateModified,
+  articleSection: 'Cover letter',
+  wordCount: profile.coverLetter.paragraphs.join(' ').split(/\s+/).length,
+  image: ogImageUrl,
+  about: { '@id': `${canonicalRoot}/#person` },
+  author: { '@id': `${canonicalRoot}/#person` },
+  publisher: { '@id': `${canonicalRoot}/#person` },
+  isPartOf: { '@id': `${canonicalRoot}/#website` },
+  // Lets voice and assistant surfaces read the right part aloud.
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', 'article p'],
+  },
+}
+
 useHead({
-  link: [{ rel: 'canonical', href: pageUrl }],
+  link: [
+    { rel: 'canonical', href: pageUrl },
+    { rel: 'alternate', hreflang: 'en', href: pageUrl },
+    { rel: 'alternate', hreflang: 'x-default', href: pageUrl },
+  ],
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify(breadcrumbs),
+      innerHTML: JSON.stringify([articleSchema, breadcrumbs]),
     },
   ],
 })

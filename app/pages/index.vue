@@ -9,7 +9,7 @@ const ogImageUrl = `${siteUrl}/og-image.png`
 const pageTitle = `${profile.name} — AI Agentic Engineer · AI Agents & Automation`
 const pageDescription = 'AI agentic engineer for hire. I build custom AI agents, AI features inside products, and workflow automations, backed by 9 years of production web engineering.'
 
-const { personSchema, websiteSchema, profilePageSchema } = useJsonLd()
+const { personSchema, websiteSchema, profilePageSchema, faqSchema, serviceSchema, projectsSchema } = useJsonLd()
 
 useSeoMeta({
   title: pageTitle,
@@ -39,6 +39,10 @@ useSeoMeta({
 useHead({
   link: [
     { rel: 'canonical', href: canonicalUrl },
+    { rel: 'alternate', hreflang: 'en', href: canonicalUrl },
+    { rel: 'alternate', hreflang: 'x-default', href: canonicalUrl },
+    // Plain-text context bundle for LLM crawlers (llmstxt.org).
+    { rel: 'alternate', type: 'text/plain', href: `${siteUrl}/llms.txt`, title: 'LLM context' },
   ],
   meta: [
     {
@@ -49,7 +53,7 @@ useHead({
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify([personSchema, websiteSchema, profilePageSchema]),
+      innerHTML: JSON.stringify([personSchema, websiteSchema, profilePageSchema, faqSchema, serviceSchema, projectsSchema]),
     },
   ],
 })
@@ -65,6 +69,7 @@ useHead({
     <SiteProjects />
     <SiteJourney />
     <SiteSkills />
+    <SiteFaq />
     <SiteContact />
   </main>
 </template>

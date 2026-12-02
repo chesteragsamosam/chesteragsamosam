@@ -1,11 +1,21 @@
-# robots.txt for Chester Agsamosam Portfolio
+# robots.txt for Chester Agsamosam — AI Agentic Engineer
 # https://chesteragsamosam.github.io/chesteragsamosam/
+#
+# Everything here is public and intended to be indexed, quoted and cited,
+# by classic search engines and by AI answer engines alike. The explicit
+# per-agent groups below are a statement of intent, not a restriction:
+# the wildcard group already allows every crawler.
 
 User-agent: *
 Allow: /
 
-# Search Engine Crawlers
+# ---------------------------------------------------------------------------
+# Classic search crawlers
+# ---------------------------------------------------------------------------
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
@@ -20,25 +30,98 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# AI Search & Retrieval Crawlers (GEO / AEO)
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: Naverbot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# AI answer engines — live retrieval (user asked a question right now).
+# These fetch a page to answer and cite it, so allowing them is how this
+# site shows up in AI answers at all (AEO).
+# ---------------------------------------------------------------------------
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# AI model and index builders (GEO). Allowed so this profile is part of the
+# knowledge these models carry, not only of what they fetch on demand.
+# ---------------------------------------------------------------------------
 User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Applebot-Extended
+User-agent: anthropic-ai
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
 User-agent: CCBot
 Allow: /
 
-# Sitemap & LLM references
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: Timpibot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# ---------------------------------------------------------------------------
+# Machine-readable entry points
+# ---------------------------------------------------------------------------
 Sitemap: https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml
-# AI documentation: https://chesteragsamosam.github.io/chesteragsamosam/llms.txt
+
+# Plain-text context bundles for LLMs (https://llmstxt.org):
+#   https://chesteragsamosam.github.io/chesteragsamosam/llms.txt
+#   https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt
