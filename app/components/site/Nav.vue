@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const isHome = computed(() => route.path === '/' || route.path === '')
+const brandMark = `${useRuntimeConfig().app.baseURL}favicon.svg`
 
 const sections = [
   { to: '/#about', label: 'About' },
@@ -42,10 +43,8 @@ watch(() => route.fullPath, closeMenu)
     :class="scrolled || open ? 'border-b border-line bg-void/80 backdrop-blur-md' : ''"
   >
     <div class="section-wrap flex h-16 items-center justify-between">
-      <NuxtLink to="/" class="group flex items-center gap-3" @click="closeMenu">
-        <span class="flex h-8 w-8 items-center justify-center border border-acid font-mono text-[11px] text-acid">
-          CA
-        </span>
+      <NuxtLink to="/" class="group flex items-center gap-3" aria-label="Chester Agsamosam — Home" @click="closeMenu">
+        <img :src="brandMark" width="32" height="32" alt="" class="h-8 w-8 shrink-0" />
         <span class="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-ink sm:block">
           Agsamosam
         </span>
