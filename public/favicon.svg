@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CA">
-  <rect width="64" height="64" fill="#050810"/>
-  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#4db8ff" stroke-width="2"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#4db8ff">CA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chester Agsamosam">
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#091323"/>
+  <g transform="matrix(1 0 -0.1763270 1 6.3424634 0)">
+    <path d="M35 13.5H24.5C13.4 13.5 5.5 21.1 5.5 32C5.5 42.4 12 49.1 20.2 50.5L24 41C18.3 41.1 15.5 37.3 15.5 32C15.5 26.7 19.4 23 24.5 23H31.2Z" fill="#eff8ff"/>
+    <path d="M21.8 50.5L36.6 13.5H43.8L58.6 50.5H49.6L40.2 27L30.8 50.5Z" fill="#4db8ff"/>
+    <path d="M37.1 34H41.57949L44.37949 41H34.3Z" fill="#4db8ff"/>
+  </g>
 </svg>
